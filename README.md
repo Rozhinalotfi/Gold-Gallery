@@ -342,4 +342,4 @@ pytest
 
 ## License
 
-Proprietary — all rights reserved unless a license file is added to the repository.
+Released under the [MIT License](LICENSE). © 2026 Rozhina Lotfi.
