@@ -1,0 +1,65 @@
+/* Gold Gallery — Admin branding overrides */
+:root {
+  --sg-background: #fbfaf7;
+  --sg-foreground: #1f1a17;
+  --sg-gold: #b8862b;
+  --sg-gold-deep: #8f6b18;
+  --sg-border: #e9e5df;
+}
+
+/* Layout */
+body {
+  background: var(--sg-background) !important;
+  color: var(--sg-foreground) !important;
+  font-family: system-ui, -apple-system, 'Vazirmatn', sans-serif;
+}
+
+/* Header */
+#header {
+  background: linear-gradient(90deg, rgba(200,160,80,0.08), rgba(240,230,220,0.04));
+  border-bottom: 1px solid var(--sg-border);
+}
+
+#branding h1 {
+  color: var(--sg-gold-deep) !important;
+  font-weight: 600;
+}
+
+/* Navigation */
+.model-admin .module h2,
+.app-list th {
+  color: var(--sg-foreground) !important;
+}
+
+/* Buttons & links */
+.button, .submit-row input[type="submit"],
+.addlink {
+  background-color: var(--sg-gold) !important;
+  color: white !important;
+  border: 1px solid var(--sg-gold-deep) !important;
+}
+
+a, a:link, a:visited {
+  color: var(--sg-gold-deep) !important;
+}
+
+/* Tables */
+.change-list table {
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+.change-list tr th, .change-list tr td {
+  background: white;
+  border: 1px solid var(--sg-border);
+  box-shadow: 0 6px 18px rgba(31,26,23,0.04);
+}
+
+/* RTL tweaks for Persian */
+html[dir="rtl"] #header, html[dir="rtl"] #user-tools {
+  direction: rtl;
+}
+
+/* Small responsive adjustments */
+@media (max-width: 780px) {
+  #branding h1 { font-size: 16px; }
+}

@@ -1,0 +1,323 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ---------------------------------------------------------------------------
+   Self-hosted fonts (variable woff2, loaded locally — no external CDN).
+   Vazirmatn = Persian/Arabic + Latin UI font; Cormorant Garamond = Latin
+   serif used for the English accent labels (.font-serif-en).
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/fonts/vazirmatn-arabic.woff2) format("woff2-variations");
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/fonts/vazirmatn-latin.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url(./assets/fonts/cormorant-garamond-latin.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Gold Gallery — luxury Persian gold jewelry design system.
+ * Palette: cream / ivory backgrounds, warm gold primary, sand & soft brown accents,
+ * minimal near-black text. All colors in oklch.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --color-sand: var(--sand);
+  --color-ivory: var(--ivory);
+
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Vazirmatn", serif;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Surfaces — cream / ivory */
+  --background: oklch(0.978 0.012 85);        /* warm ivory */
+  --ivory: oklch(0.985 0.008 85);
+  --foreground: oklch(0.18 0.012 60);         /* near-black warm */
+  --card: oklch(0.985 0.008 85);
+  --card-foreground: oklch(0.18 0.012 60);
+  --popover: oklch(0.985 0.008 85);
+  --popover-foreground: oklch(0.18 0.012 60);
+
+  /* Brand gold */
+  --gold: oklch(0.745 0.13 82);               /* warm 18k gold */
+  --gold-soft: oklch(0.88 0.07 85);
+  --gold-deep: oklch(0.58 0.12 70);
+  --sand: oklch(0.92 0.025 80);
+
+  --primary: var(--gold-deep);
+  --primary-foreground: oklch(0.985 0.008 85);
+
+  --secondary: oklch(0.94 0.018 80);
+  --secondary-foreground: oklch(0.22 0.012 60);
+
+  --muted: oklch(0.95 0.015 80);
+  --muted-foreground: oklch(0.48 0.018 60);
+
+  --accent: var(--gold-soft);
+  --accent-foreground: oklch(0.22 0.012 60);
+
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: oklch(0.985 0.008 85);
+
+  --border: oklch(0.88 0.018 80);
+  --input: oklch(0.88 0.018 80);
+  --ring: var(--gold);
+
+  /* Signature gradients & shadows */
+  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.11 85) 0%, oklch(0.7 0.13 75) 50%, oklch(0.6 0.12 70) 100%);
+  --gradient-ivory: linear-gradient(180deg, oklch(0.985 0.008 85) 0%, oklch(0.95 0.02 82) 100%);
+  --shadow-soft: 0 1px 2px oklch(0.4 0.05 70 / 0.04), 0 8px 32px oklch(0.4 0.05 70 / 0.06);
+  --shadow-gold: 0 8px 40px oklch(0.7 0.13 75 / 0.18);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.01em;
+  }
+
+  .font-serif-en {
+    font-family: var(--font-serif);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--gold-soft);
+    color: var(--foreground);
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: var(--gold-deep);
+  }
+  .bg-gold-gradient {
+    background-image: var(--gradient-gold);
+  }
+  .text-gold-gradient {
+    background-image: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+    height: 1px;
+  }
+
+  .lux-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    transition: transform 600ms cubic-bezier(0.2, 0.6, 0.2, 1),
+                box-shadow 600ms cubic-bezier(0.2, 0.6, 0.2, 1),
+                border-color 600ms ease;
+  }
+  .lux-card:hover {
+    box-shadow: var(--shadow-gold);
+    border-color: var(--gold);
+  }
+
+  .img-zoom {
+    overflow: hidden;
+  }
+  .img-zoom > img {
+    transition: transform 1200ms cubic-bezier(0.2, 0.6, 0.2, 1),
+                filter 800ms ease;
+  }
+  .img-zoom:hover > img {
+    transform: scale(1.06);
+    filter: brightness(1.04) saturate(1.05);
+  }
+
+  /* Scroll-entrance: fade in + slight upward move + subtle scale.
+     Driven by the <Reveal> component via the `.in` class. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    transition:
+      opacity 900ms ease,
+      transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .float-slow {
+    animation: float-slow 7s ease-in-out infinite;
+  }
+}
+
+/* Accessibility: respect "prefers-reduced-motion" — disable entrance,
+   float and smooth-scroll animations site-wide. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .float-slow {
+    animation: none;
+  }
+  /* Hero showcase: drop the rise/fade motion, keep products simply visible. */
+  .hero-rise-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .hero-rise-out {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* Hero product showcase — premium "rise & fade" cross-transition. The outgoing
+   product drifts up and fades while the incoming one rises from below and fades
+   in; both run together for a seamless, calm overlap (no snap/bounce). */
+@keyframes hero-rise-in {
+  from { opacity: 0; transform: translateY(42px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-rise-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-42px); }
+}
+.hero-rise-in {
+  animation: hero-rise-in 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.hero-rise-out {
+  animation: hero-rise-out 1.5s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---------------------------------------------------------------------------
+   Unified corner radius — one consistent value across the whole application
+   (all breakpoints) for a cohesive design language. Applies to buttons,
+   anchor-styled buttons (router <Link>s render as <a>), product cards, images
+   and the hero image. True circles (rounded-full) and
+   joined/directional radii (rounded-l/r/t, used only by the shadcn ui-kit) are
+   intentionally left alone so badges, avatars and grouped controls keep shape.
+--------------------------------------------------------------------------- */
+:root {
+  --app-radius: 12px;
+}
+
+/* Placed in the utilities layer so specificity (not just layer order) decides:
+   a class like .rounded-full still beats the bare `button`/`a`/`img`
+   selectors, keeping circular badges, avatars and icon controls round. */
+@layer utilities {
+  .rounded-sm,
+  .rounded-md,
+  .rounded-lg,
+  .rounded-xl,
+  .rounded-2xl,
+  .rounded-3xl,
+  .lux-card,
+  .img-zoom,
+  button,
+  a,
+  img {
+    border-radius: var(--app-radius);
+  }
+}
+
+/* Mobile-only overrides (phones, < md breakpoint). */
+@media (max-width: 767px) {
+  /* Bump the smallest (12px) text up to 18px for readability. */
+  .text-xs {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
